@@ -1,3 +1,3 @@
 Welcome to the opencirm wiki!
 
-* ServiceCaseJsonSchema
+* [ServiceCase JSON Schema]
