@@ -1,6 +1,6 @@
 JSON Schema:
 
-```
+```json
 {
 "properties" : {
   "type":{"type":"string"},
@@ -10,6 +10,20 @@ JSON Schema:
     
   }
 },
+}
+
+// address
+{
+  "definitions": {
+    "individual":{ "oneOf" : [{"type":"object", "required":["iri"]}, {"type":"string"}] 
+    }
+  },
+  "properties": {
+      "Zip_Code" : { "type":"string", "minLength":5, "maxLength":5},
+     "Street_Address_State": { "$ref": "#/definitions/individual" },
+     "fullAddress": { "type":"string"},
+    "Street_Address_City" : { "$ref": "#/definitions/individual" }
+  }
 }
 ```
 
