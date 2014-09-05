@@ -52,13 +52,7 @@ JSON Schema:
         "$ref": "#/definitions/individual"
     }, {
         "properties": {
-            "type": {
-                "type": "string"
-            },
             "boid": {
-                "type": "string"
-            },
-            "iri": {
                 "type": "string"
             },
             "properties": {
