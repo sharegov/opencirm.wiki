@@ -2,28 +2,80 @@ JSON Schema:
 
 ```json
 {
-"properties" : {
-  "type":{"type":"string"},
-  "boid":{"type":"string"},
-  "iri":{"type":"string"},
-  "properties": {
-    
-  }
-},
-}
+    "definitions": {
+        "individual": {
+            "oneOf": [{
+                "type": "object",
+                "required": ["iri"],
+                "properties": {
+                    "iri": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string"
+                    }
+                }
+            }, {
+                "type": "string"
+            }]
+        },
+        "address": {
+            "properties": {
+                "Zip_Code": {
+                    "type": "string",
+                    "minLength": 5,
+                    "maxLength": 5
+                },
+                "Street_Address_State": {
+                    "$ref": "#/definitions/individual"
+                },
+                "fullAddress": {
+                    "type": "string"
+                },
+                "Street_Address_City": {
+                    "$ref": "#/definitions/individual"
+                },
+                "Street_Name": {
+                    "type": "string"
+                },
+                "Street_Number": {
+                    "type": "string"
+                },
+                "hasStreetType": {
+                    "$ref": "#/definitions/individual"
+                }
+            }
+        }
+    },
 
-// address
-{
-  "definitions": {
-    "individual":{ "oneOf" : [{"type":"object", "required":["iri"]}, {"type":"string"}] 
-    }
-  },
-  "properties": {
-      "Zip_Code" : { "type":"string", "minLength":5, "maxLength":5},
-     "Street_Address_State": { "$ref": "#/definitions/individual" },
-     "fullAddress": { "type":"string"},
-    "Street_Address_City" : { "$ref": "#/definitions/individual" }
-  }
+    "allOf": [{
+        "$ref": "#/definitions/individual"
+    }, {
+        "properties": {
+            "type": {
+                "type": "string"
+            },
+            "boid": {
+                "type": "string"
+            },
+            "iri": {
+                "type": "string"
+            },
+            "properties": {
+                "properties": {
+                    "atAddess": {
+                        "$ref": "#/definitions/address"
+                    },
+                    "hasDateCreated": {
+                        "type": "string"
+                    },
+                    "hasStatus": {
+                        "$ref": "#/definitions/individual"
+                    }
+                }
+            }
+        }
+    }]
 }
 ```
 
