@@ -13,7 +13,8 @@ JSON Schema:
                     },
                     "type": {
                         "type": "string"
-                    }
+                    },
+                    "label" : { "type":"string"}
                 }
             }, {
                 "type": "string"
@@ -45,7 +46,39 @@ JSON Schema:
                     "$ref": "#/definitions/individual"
                 }
             }
-        }
+        },
+        "actor": { "allOf" :[ {"$ref":"#/definitions/individual"},
+        {
+          "properties":{
+            "isModifiedBy": {"type":"string"},
+            "isCreatedBy": {"type":"string"},
+            "hasUpdatedDate": {"type":"string"},
+            "hasServiceActor":{"$ref":"#/definitions/individual"},
+            "atAddress":{"$ref":"#/definitions/address"},
+            "CellPhoneNumber": { "type":"string"},
+            "hasDateCreated": { "type":"string"}
+          },
+          "additionalProperties":{"$ref":"#/definitions/individual"},
+          "required":["hasServiceActor"]
+        }]},
+        "answer": { "allOf" :[ 
+        {
+          "properties":{
+            "hasServiceField": {"$ref":"#/definitions/individual"},
+            "hasAnswerValue": {
+               "type":"object", 
+               "properties": { "type":{"type":"string"}, "literal":{"type":"string"}},
+               "additionalProperties":false
+            },
+            "hasAnswerObject": {"$ref":"#/definitions/individual"}
+           },
+          "additionalProperties":{"$ref":"#/definitions/individual"},
+          "required":["hasServiceField"]
+        }, 
+        {"oneOf": [
+              { "required":["hasAnswerValue"]},
+              { "required":["hasAnswerObject"]}
+         ]} ]}        
     },
 
     "allOf": [{
@@ -57,6 +90,10 @@ JSON Schema:
             },
             "properties": {
                 "properties": {
+                    "hasServiceCaseActor": {
+                       "type":"array",
+                       "items": { "$ref" : "#/definitions/actor" }
+                    },
                     "atAddess": {
                         "$ref": "#/definitions/address"
                     },
@@ -65,7 +102,11 @@ JSON Schema:
                     },
                     "hasStatus": {
                         "$ref": "#/definitions/individual"
-                    }
+                    },
+                   "hasGisDataId": {"type":"string"},
+                   "isCreatedBy": {"type":"string"},
+                   "hasServiceAnswer":{"type":"array", "items":{"$ref":"#/definitions/answer"}}
+
                 }
             }
         }
