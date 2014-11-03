@@ -13,6 +13,8 @@ To install the OpenCiRM, you need to first have a supported database and a suppo
 
 Before running OpenCIRM, you need to create the database schema. You can find the DDL files for your database under `src/sql`. You have to execute those files in your favorite SQL client. The order is important.
 
+For more about the OpenCiRM relational schema, see [OpenCiRM Schema](OpenCiRM Schema)
+
 ### Oracle 
 
 1. Run `src/sql/oracle/schema_oracle.sql`
@@ -25,6 +27,21 @@ Before running OpenCIRM, you need to create the database schema. You can find th
 1. Run `src/sql/oracle/schema_postgres.sql`
 1. Run `src/sql/oracle/mapped_schema_postgres.sql`
 
+### All Databases
+
+After you've created the schema for your database, run the `src/sql/InitDatabase.sql` script which will work on all databases.
+
 # Installing a Pre-build Version
 
-For more about the OpenCiRM relational schema, see [OpenCiRM Schema](OpenCiRM Schema)
+At the time of this writing, one aspect of the implementation (the OWL JSON serialization) is currently under revision and the demo already incorporate the changes while the main github branch doesn't. Therefore, downloading the pre-compiled archive is recommended to cloning and building from GitHub. The downloadable archive contains the full source code as well. 
+
+The steps are 
+
+1. Download the latest demo from...
+1. Unzip the archive in a directory of your choice, that's going to be your OPENCIRM_HOME
+1. Save the OPENCIRM_HOME/conf/democonfig.json.template file as OPENCIRM_HOME/conf/democonfig.json and edit the new copy by changing all occurrences of {{OPENCIRM_HOME}} to the actual OPENCIRM_HOME directory.
+1. Do the same with OPENCIRM_HOME/conf/openontomap.properties.template (saving as openontomap.properties)
+1. Make sure your database is up and running and the schema as been created
+1. Go to OPENCIRM_HOME in a command prompt and run the `bin\go.cmd` or `bin/go.sh` start script depending on your operating system.
+
+You should see some traces indicating normal startup, about loading ontologies, some warnings about missing typeMappings, about caching going on. 
