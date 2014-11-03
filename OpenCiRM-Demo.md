@@ -31,6 +31,8 @@ For more about the OpenCiRM relational schema, see [OpenCiRM Schema](OpenCiRM Sc
 
 After you've created the schema for your database, run the `src/sql/InitDatabase.sql` script which will work on all databases.
 
+Database connection information is configured in the ontology - the OWL files that you find under `src/ontology`. You can edit those files manually, but we'd highly recommend installing Protege (http://protege.stanford.edu) and making the changes through a convenient GUI. 
+
 # Installing a Pre-build Version
 
 At the time of this writing, one aspect of the implementation (the OWL JSON serialization) is currently under revision and the demo already incorporate the changes while the main github branch doesn't. Therefore, downloading the pre-compiled archive is recommended to cloning and building from GitHub. The downloadable archive contains the full source code as well. 
