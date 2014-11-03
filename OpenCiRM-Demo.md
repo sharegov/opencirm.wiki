@@ -2,7 +2,7 @@ The OpenCIRM Demo is a pre-build package of OpenCiRM with a simple predefined on
 
 # Prerequisites
 
-To install the OpenCiRM, you need to first have a supported database and a supported JDK. Supported means we have tested the system in this environment and we can provide help. It does not necessarily mean that OpenCiRM relies on features not available.
+To install the OpenCiRM, you need to first have a supported database and a supported JDK. Supported means we have tested the system in this environment and we can provide help. It does not necessarily mean that OpenCiRM relies on features generally not available in other versions.
 
 ## Environment
 
@@ -37,7 +37,7 @@ At the time of this writing, one aspect of the implementation (the OWL JSON seri
 
 The steps are 
 
-1. Download the latest demo from...
+1. Download the latest demo release from https://github.com/sharegov/opencirm/releases. This would be a release tagged with `demo-N` where N is a sequence number. Download one of the opencirm-demo.tgz or opencirm-demo.zip archives.
 1. Unzip the archive in a directory of your choice, that's going to be your OPENCIRM_HOME
 1. Save the OPENCIRM_HOME/conf/democonfig.json.template file as OPENCIRM_HOME/conf/democonfig.json and edit the new copy by changing all occurrences of {{OPENCIRM_HOME}} to the actual OPENCIRM_HOME directory.
 1. Do the same with OPENCIRM_HOME/conf/openontomap.properties.template (saving as openontomap.properties)
@@ -45,3 +45,17 @@ The steps are
 1. Go to OPENCIRM_HOME in a command prompt and run the `bin\go.cmd` or `bin/go.sh` start script depending on your operating system.
 
 You should see some traces indicating normal startup, about loading ontologies, some warnings about missing typeMappings, about caching going on. 
+
+**Go and try to application on your browser at http://localhost:8182!**
+
+# Making Changes
+
+If you make code changes, you can re-compile with:
+
+`ant compile`
+
+and then kill and restart the application. You can generate Javadocs with:
+
+`ant javadoc`
+
+To changes the metadata driving the application, you'd need the Protege OWL editor - http://protege.stanford.edu/. Using that editor, load the `src/ontology/cirmdemo.owl` and explore, and play with changes. The ontology will be documented as we go along, so for the time being feel free to ask question on https://groups.google.com/forum/#!forum/sharegov.
