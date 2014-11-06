@@ -11,6 +11,8 @@ To install the OpenCiRM, you need to first have a supported database and a suppo
 
 ## Preparing the database
 
+**The demo will actually work without a database** - you can load the application and fill out various service case types, but you won't be able to save them. If you that's what you want, just skip all database related steps here.
+
 Before running OpenCIRM, you need to create the database schema. You can find the DDL files for your database under `src/sql`. You have to execute those files in your favorite SQL client. The order is important.
 
 For more about the OpenCiRM relational schema, see [OpenCiRM Schema](OpenCiRM Schema)
