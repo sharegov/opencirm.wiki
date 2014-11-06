@@ -42,8 +42,9 @@ The steps are
 1. Download the latest demo release from https://github.com/sharegov/opencirm/releases. This would be a release tagged with `demo-N` where N is a sequence number. Download one of the opencirm-demo.tgz or opencirm-demo.zip archives.
 1. Unzip the archive in a directory of your choice, that's going to be your OPENCIRM_HOME
 1. Save the OPENCIRM_HOME/conf/democonfig.json.template file as OPENCIRM_HOME/conf/democonfig.json and edit the new copy by changing all occurrences of {{OPENCIRM_HOME}} to the actual OPENCIRM_HOME directory.
-1. Do the same with OPENCIRM_HOME/conf/openontomap.properties.template (saving as openontomap.properties)
-1. Make sure your database is up and running and the schema as been created
+1. Do the same with OPENCIRM_HOME/conf/openontomap.properties.template (saving as openontomap.properties).
+1. Make sure your database is up and running and the schema as been created.
+1. Configure the database connection in the ontology. This may be the hard part if you are not familiar with editing ontologies. The proper way is to install the Protege OWL Editor, load `src/ontology/cirmdemo.owl` in it and navigate (in the Individuals tab) to `Tangible->Software_Object->DataSource->DatabaseConnection`, then click on `LocalPostgresDatabase` and edit the properties on the right for hasUsername, hasUrl, hasPassword. You can edit that cirmdemo.owl file with a text editor - it's an XML file. Search for the string _LocalPostgresDatabase_ in the context of a `DataPropertyAssertion` and make the necessary changes. If you are using Oracle, then the changes are a bit more involved and you'd need to create a new `DatabaseConnection` individual and set it as a configuration parameter with name _OperationsDatabase_ Protege. 
 1. Go to OPENCIRM_HOME in a command prompt and run the `bin\go.cmd` or `bin/go.sh` start script depending on your operating system.
 
 You should see some traces indicating normal startup, about loading ontologies, some warnings about missing typeMappings, about caching going on. 
