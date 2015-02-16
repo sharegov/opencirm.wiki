@@ -1,15 +1,19 @@
 ## Note To Students
 
-OpenCiRM is a working system supporting the Miami-Dade County 311 call center (link to something explaining what 311 centers do). It is unique in that it was created by a local government on a very small budget, yet it blends very practical, down-to-earth needs with an innovative research oriented components.   
+CiRM stands for _Citizen Relationship Management_. It is a bit like a CRM, except it's about sales or product support, but about a government offering services to its citizens. OpenCiRM is a working software system supporting the Miami-Dade County 311 call center (see http://en.wikipedia.org/wiki/3-1-1). It is unique in that it was created by a local government on a very small budget, yet it blends very practical, down-to-earth needs with an innovative research oriented components. The best document describing the system is the research paper published at the Models 2013 conference:
 
-The types of projects that would be valuable to the project can be classified cover the following interests that you might have:
+https://github.com/sharegov/opencirm/raw/dev/docs/publications/cirmmde.pdf
 
-1. Semantic web
-1. Logic programming  
+You will enjoy contributing to this project if you like:
+
+1. E-Government
+1. Web programming (Java REST services + JavaScript)
+1. Formal modeling and model-driven software
+1. Logic programming   
 1. Process workflows
-1. Formal modeling
 1. UI design&development
-1. Web programming (REST+JavaScript)
+
+Familiarity with the Ontology Web Language (http://en.wikipedia.org/wiki/Web_Ontology_Language) is a nice background to have, but not essential. Knowing how to code in Java and/or JavaScript however is a must.
 
 ## OWL Workflow Engine
 
@@ -33,6 +37,10 @@ The other part is about enhancing the query engine. The system supports JSON-bas
 
 ## Lightweight Mobile Interface
 
+**Background**: Currently the system is a comprehensive call center support system unsuitable for use by untrained people. Therefore it cannot be exposed in its current form as a self-service app for people to use instead of calling 311. Making a version that is user friendly, works on mobile devices is an important piece in this project's roadmap. There are example of such applications that you may have heard of and that allow people to, for example, take a picture of a pothole on the street and send it to a local government. However, those applications are very rudimentary, usually just sending an email to a dedicated address with the information collected by the user and then a clerk has to re-enter into whatever back-end systems. We would like something fully integrated, live with back-end system so that the user receives immediate feedback as to if a service is available at a particular location, what information they need to provide for an expedient delivery etc.
+
+
+**Expected results**: A working app integrated with the OpenCiRM backend as simply another channel to requesting governmental services. The application should be integrated with existing backend workflows, but with limited permissions and capabilities targeting regular constituents.
 
 * Administrative Component
 * OWL Reasoning Optimization
