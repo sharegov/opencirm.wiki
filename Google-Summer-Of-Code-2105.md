@@ -7,11 +7,11 @@ https://github.com/sharegov/opencirm/raw/dev/docs/publications/cirmmde.pdf
 You will enjoy contributing to this project if you like:
 
 1. E-Government
-1. Web programming (Java REST services + JavaScript)
+1. Promote the open source model in government
 1. Formal modeling and model-driven software
 1. Logic programming   
 1. Process workflows
-1. UI design&development
+1. Web programming (Java REST services + JavaScript)
 
 Familiarity with the Ontology Web Language (http://en.wikipedia.org/wiki/Web_Ontology_Language) is a nice background to have, but not essential. Knowing how to code in Java and/or JavaScript however is a must.
 
@@ -42,9 +42,14 @@ The other part is about enhancing the query engine. The system supports JSON-bas
 
 **Expected results**: A working app integrated with the OpenCiRM backend as simply another channel to requesting governmental services. The application should be integrated with existing backend workflows, but with limited permissions and capabilities targeting regular constituents.
 
-* Administrative Component
-* OWL Reasoning Optimization
+## OWL Reasoning Optimization
+
+**Background**: One of the key components in the systems is the OWL reasoner. Unlike first-order logic, description logic (which is what OWL is based on) is a decidable formalism so every query is guaranteed to terminate. However the current implementations, even using the best algorithms available, performs rather poorly when ontologies get in the order of hundreds of thousands of axioms, like OpenCiRM's ontology. OpenCiRM does a combination of things to alleviate the performance issues, including caching and some ad hoc queries. But ultimately what we need is a more general reasoner that sacrifices completeness and may not be capable of dealing with corner cases of the formalism, yet works more efficiently for more simple queries. Any ideas about improving OWL reasoning performance would be welcome! 
+
+**Expected results**: faster reasoning capabilities while maintaining the same volume and complexity of axioms. This is an open problem, so any improvement would be great. 
+
 * Move to Web Components
+
+**Background**:
+
 * ServiceBot integration
-* Make it cloud-based
-* Time server improvements? 
