@@ -1,6 +1,6 @@
 ## Note To Students
 
-CiRM stands for _Citizen Relationship Management_. It is a bit like a CRM, except it's about sales or product support, but about a government offering services to its citizens. OpenCiRM is a working software system supporting the Miami-Dade County 311 call center (see http://en.wikipedia.org/wiki/3-1-1). It is unique in that it was created by a local government on a very small budget, yet it blends very practical, down-to-earth needs with an innovative research oriented components. The best document describing the system is the research paper published at the Models 2013 conference:
+CiRM stands for _Citizen Relationship Management_. It is a bit like a CRM system, except it's not about sales or product support, but about a government offering services to its citizens. OpenCiRM is a working software system supporting the Miami-Dade County 311 call center (see http://en.wikipedia.org/wiki/3-1-1). It is unique in that it was created by a local government on a very small budget, yet it blends very practical, down-to-earth needs with an innovative research oriented components. The best document describing the system is the research paper published at the Models 2013 conference:
 
 https://github.com/sharegov/opencirm/raw/dev/docs/publications/cirmmde.pdf
 
