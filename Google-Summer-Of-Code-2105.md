@@ -48,8 +48,12 @@ The other part is about enhancing the query engine. The system supports JSON-bas
 
 **Expected results**: faster reasoning capabilities while maintaining the same volume and complexity of axioms. This is an open problem, so any improvement would be great. 
 
-* Move to Web Components
+## Move to Web Components
 
-**Background**:
+**Background**: The OpenCiRM UI is HTML5 based and it makes use fairly standard JS libraries like jQuery and its plugins, knockoutjs. However, the latest iteration of web technological progress introduces Web Components which solve some of the typical issues that lead to complexity in writing applications for a browser. It's a direction we want to move in and a prototype of the user interface using these newer technologies will be a welcome refresh of the UI.  
 
-* ServiceBot integration
+**Expected results**: A set of CiRM UI components to improve maintainability of the codebase and that can be combined to build contextualized versions of the user-interface.
+
+## ServiceBot Integration
+
+ServiceBot is expert-system style project that is used as an economic development online assistance tool. It allows somebody to go online, answer a few questions about the business they want to open and get back a comprehensive list of the steps they need to undertake to obtain the right licenses before they can open the business. The way it works is by pre-defining _dialog scenarios_ or _scripts_ that the bot can follow to interact with a user. This is very similar to what a call taker in a call center does: they ask the caller questions 
